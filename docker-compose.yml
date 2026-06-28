@@ -1,0 +1,45 @@
+version: "3.8"
+
+services:
+  deepreview:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: deepreview
+    ports:
+      - "8501:8501"
+    environment:
+      # 必填：你的 MongoDB 连接地址
+      - MONGODB_URI=${MONGODB_URI}
+      # 必填：DeepSeek API Key
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      # 必填：百炼 Embedding API Key
+      - BAILIAN_API_KEY=${BAILIAN_API_KEY}
+      # 可选：Semantic Scholar API Key
+      - SEMANTIC_SCHOLAR_API_KEY=${SEMANTIC_SCHOLAR_API_KEY:-}
+    env_file:
+      - .env
+    volumes:
+      # 持久化日志到宿主机
+      - ./logs:/app/logs
+    restart: unless-stopped
+    networks:
+      - deepreview-net
+
+  # 可选：本地 MongoDB（如果你不想用云数据库）
+  # mongo:
+  #   image: mongo:7.0
+  #   container_name: deepreview-mongo
+  #   ports:
+  #     - "27017:27017"
+  #   volumes:
+  #     - mongo-data:/data/db
+  #   networks:
+  #     - deepreview-net
+
+networks:
+  deepreview-net:
+    driver: bridge
+
+# volumes:
+#   mongo-data:

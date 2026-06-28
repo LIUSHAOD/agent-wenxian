@@ -1,0 +1,34 @@
+# 虚拟环境
+.venv
+
+# Python 缓存
+__pycache__
+*.pyc
+*.pyo
+*.egg-info
+
+# 日志和本地数据
+logs/
+data/
+
+# 环境变量（不要打包进镜像）
+.env
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# Git
+.git
+.gitignore
+
+# Docker 自身
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# 临时文件
+*.tmp
+*.log
